@@ -1,6 +1,5 @@
 import { I18nContext, I18nService } from 'nestjs-i18n';
-import { ArgumentsHost } from '@nestjs/common';
-import { ValidationError } from 'joi';
+import { ArgumentsHost, ValidationError } from '@nestjs/common';
 import { ErrorResponseInterface } from '../error-response.interface.js';
 
 // Input: ValidationError[] (from class-validator)
