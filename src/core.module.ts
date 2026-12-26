@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-
+import { envSchema } from './common/configuration/env-schema-validation.js';
+import configMapping from './common/configuration/config-mapping.js';
 import {
   AcceptLanguageResolver,
   HeaderResolver,
@@ -8,8 +9,6 @@ import {
   QueryResolver,
 } from 'nestjs-i18n';
 import path from 'node:path';
-import { envSchema } from './common/configuration/env-schema-validation.js';
-import configMapping from './common/configuration/config-mapping.js';
 import { EnvironmentInterface } from './common/configuration/environment.interface.js';
 
 @Module({
@@ -34,7 +33,7 @@ import { EnvironmentInterface } from './common/configuration/environment.interfa
         AcceptLanguageResolver,
         new HeaderResolver(['x-lang']),
       ],
-      inject: [ConfigServicee],
+      inject: [ConfigService],
     }),
   ],
 })
