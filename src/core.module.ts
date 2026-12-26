@@ -20,10 +20,11 @@ import { EnvironmentInterface } from './common/configuration/environment.interfa
     }),
 
     I18nModule.forRootAsync({
+      imports: [],
       useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
         fallbackLanguage: configService.getOrThrow('fullbackLanguage'),
         loaderOptions: {
-          path: path.join(__dirname, '/i18n/'),
+          path: path.join(import.meta.dirname, '/i18n/'),
           watch: true,
         },
       }),
